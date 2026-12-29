@@ -8,16 +8,18 @@ import { meshRaw } from "./brain-volume.js";
 
 // Explode stages, in order. [key, colour, distance in mm, start, end] on the 0–1 explode value.
 export const stages = [
-  ["frontal", "#4d8dff", 80, 0.0, 0.4],
-  ["parietal", "#ffb23f", 74, 0.12, 0.52],
-  ["temporal", "#1fd49c", 74, 0.24, 0.64],
-  ["occipital", "#ff5c8e", 80, 0.36, 0.76],
-  ["hind", "#30c8ec", 64, 0.48, 0.88],
-  ["deep", "#ff8748", 16, 0.6, 1.0],
+  ["frontal", "#8aa4c8", 80, 0.0, 0.4],
+  ["parietal", "#d7b06a", 74, 0.12, 0.52],
+  ["temporal", "#8fb08a", 74, 0.24, 0.64],
+  ["occipital", "#c98b8b", 80, 0.36, 0.76],
+  ["hind", "#7fb0b5", 64, 0.48, 0.88],
+  ["deep", "#d69a6e", 16, 0.6, 1.0],
 ];
 const stageOf = { frontal: 0, parietal: 1, temporal: 2, occipital: 3, hind: 4, stem: 4, limbic: 5, deep: 5 };
-const tone = { stem: "#6f86ff", limbic: "#a879ff", csf: "#3d7bff", cc: "#f3ece2", chiasm: "#ffd2a1" };
-const deepTone = { 40: "#ff8a4c", 49: "#ffd166", 21: "#ff6f91", 27: "#c77dff", 48: "#ffe45e", 19: "#ff9f1c", 4: "#f15bb5", 26: "#9b8cff", 25: "#3ad1ff" };
+const tone = { stem: "#9fb4b6", limbic: "#b596a8", csf: "#8aa6bf", cc: "#ece4d6", chiasm: "#e3d2bd" };
+const deepTone = { 40: "#d69a6e", 49: "#cdb57a", 21: "#c48a8f", 27: "#a99ac4", 48: "#d9c77f", 19: "#c9905a", 4: "#b98aa8", 26: "#9c9cc4", 25: "#86aebf" };
+// Fresh grey matter: pinkish beige. Folds are shaded darker from their depth below the smoothed surface.
+const TISSUE = new T.Color("#cf9f90");
 const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
 const ease = (t) => (t = clamp(t), t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 const ramp = (s, a, b) => ease((s - a) / (b - a));
@@ -69,13 +71,39 @@ function smooth(g, rounds) {
   }
   g.deleteAttribute("normal");
   g.computeVertexNormals();
+  return { off, nb };
+}
+
+// Shade each vertex by how far it sits below a heavily smoothed copy of the surface:
+// crowns of the folds stay light, the bottoms of the sulci go darker and warmer.
+function foldShade(g, { off, nb }) {
+  const p = g.attributes.position.array, nrm = g.attributes.normal.array, n = p.length / 3;
+  let a = Float32Array.from(p), b = new Float32Array(p.length);
+  for (let it = 0; it < 26; it++) {
+    for (let v = 0; v < n; v++) {
+      const s0 = off[v], e0 = off[v + 1], o = v * 3;
+      if (e0 === s0) { b[o] = a[o]; b[o + 1] = a[o + 1]; b[o + 2] = a[o + 2]; continue; }
+      let x = 0, y = 0, z = 0;
+      for (let k = s0; k < e0; k++) { const u = nb[k] * 3; x += a[u]; y += a[u + 1]; z += a[u + 2]; }
+      const m = 1 / (e0 - s0);
+      b[o] = a[o] + 0.7 * (x * m - a[o]); b[o + 1] = a[o + 1] + 0.7 * (y * m - a[o + 1]); b[o + 2] = a[o + 2] + 0.7 * (z * m - a[o + 2]);
+    }
+    [a, b] = [b, a];
+  }
+  const col = new Float32Array(p.length);
+  for (let v = 0; v < n; v++) {
+    const o = v * 3, d = (p[o] - a[o]) * nrm[o] + (p[o + 1] - a[o + 1]) * nrm[o + 1] + (p[o + 2] - a[o + 2]) * nrm[o + 2];
+    const t = clamp((d + 3.6) / 4.4), sh = 0.34 + 0.66 * t * t * (3 - 2 * t);
+    col[o] = sh; col[o + 1] = sh * (0.78 + 0.22 * sh); col[o + 2] = sh * (0.74 + 0.26 * sh);
+  }
+  g.setAttribute("color", new T.BufferAttribute(col, 3));
 }
 
 // Glossy colour with a soft rim of its own colour, so every part reads clearly on the dark page.
 function glossy(color, extra = {}) {
   const c = new T.Color(color);
   const m = new T.MeshPhysicalMaterial({
-    color: c, roughness: 0.4, clearcoat: 0.65, clearcoatRoughness: 0.24, sheen: 0.28, sheenRoughness: 0.5,
+    color: c, roughness: 0.52, clearcoat: 0.32, clearcoatRoughness: 0.38, sheen: 0.12, sheenRoughness: 0.6,
     sheenColor: c.clone().lerp(new T.Color("#ffffff"), 0.2), side: T.DoubleSide, ...extra,
   });
   m.userData.rim = { value: c.clone().lerp(new T.Color("#ffffff"), 0.08) };
@@ -85,7 +113,7 @@ function glossy(color, extra = {}) {
     s.uniforms.glow = m.userData.glow;
     s.fragmentShader = s.fragmentShader
       .replace("void main() {", "uniform vec3 rimColor;\nuniform float glow;\nvoid main() {")
-      .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\nfloat fr = pow(1.0 - abs(dot(normalize(vViewPosition), normal)), 2.6);\ntotalEmissiveRadiance += rimColor * (fr * 0.42 + glow);");
+      .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\nfloat fr = pow(1.0 - abs(dot(normalize(vViewPosition), normal)), 2.6);\ntotalEmissiveRadiance += rimColor * (fr * 0.16 + glow);");
   };
   return m;
 }
@@ -151,7 +179,7 @@ function buildNet(glow) {
     if ((p.x / 190) ** 2 + (p.y / 100) ** 2 + (p.z / 90) ** 2 > 1 || pts.some((q) => q.distanceTo(p) < 56)) continue;
     pts.push(p);
   }
-  const tubes = [], violet = new T.Color("#b583ff"), cyan = new T.Color("#38d9ff"), pink = new T.Color("#ff7ac8");
+  const tubes = [], violet = new T.Color("#86cf72"), cyan = new T.Color("#3f8a3d"), pink = new T.Color("#a6dc8c");
   const jitter = (s) => new T.Vector3(rand() - 0.5, rand() - 0.5, rand() - 0.5).multiplyScalar(s);
   function branch(start, dir, len, r, depth) {
     const points = [start.clone()], d = dir.clone(), cur = start.clone();
@@ -165,9 +193,9 @@ function buildNet(glow) {
     const geo = new T.IcosahedronGeometry(5.6, 4), a = geo.attributes.position, v = new T.Vector3();
     for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i); v.multiplyScalar(1 + 0.12 * Math.sin(v.x * 0.9 + v.y * 1.3) * Math.cos(v.z * 1.1)); a.setXYZ(i, v.x, v.y, v.z); }
     geo.computeVertexNormals();
-    const soma = new T.Mesh(geo, glossy("#c48dff", { emissive: new T.Color("#000000"), side: T.FrontSide, transparent: true }));
+    const soma = new T.Mesh(geo, glossy("#9ad884", { emissive: new T.Color("#000000"), side: T.FrontSide, transparent: true }));
     soma.position.copy(p);
-    const halo = new T.Sprite(new T.SpriteMaterial({ map: glow, color: "#b98cff", blending: T.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.3 }));
+    const halo = new T.Sprite(new T.SpriteMaterial({ map: glow, color: "#7fd06a", blending: T.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.18 }));
     halo.position.copy(p); halo.scale.setScalar(30);
     group.add(soma, halo);
     return { p, soma, halo, axons: [], flash: 0, hue: 0, last: -9 };
@@ -187,7 +215,7 @@ function buildNet(glow) {
     }
   });
   const fibres = new T.Mesh(merge(tubes), glossy("#ffffff", { vertexColors: true, transparent: true, roughness: 0.45 }));
-  fibres.material.userData.rim.value.set("#6fd8ff");
+  fibres.material.userData.rim.value.set("#9fe28a");
   group.add(fibres);
   return { group, neurons, fibres };
 }
@@ -196,7 +224,7 @@ function buildNet(glow) {
 function lightCone() {
   const geo = new T.ConeGeometry(30, 170, 64, 1, true);
   const mat = new T.ShaderMaterial({
-    uniforms: { power: { value: 0.3 }, fade: { value: 1 }, tint: { value: new T.Color("#3d9bff") } },
+    uniforms: { power: { value: 0.3 }, fade: { value: 1 }, tint: { value: new T.Color("#2f7bff") } },
     vertexShader: "varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ vUv = uv; vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }",
     fragmentShader: "uniform float power; uniform float fade; uniform vec3 tint; varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ float edge = pow(abs(dot(vN, vV)), 1.6); float a = smoothstep(0.0, 0.25, vUv.y) * (0.25 + 0.75 * vUv.y) * edge * power * fade; gl_FragColor = vec4(tint * (1.0 + power), a); }",
     transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide,
@@ -213,13 +241,13 @@ export async function createLandingScene(host, tagsHost, labels) {
   const { man, unpack } = await readMesh(await meshRaw());
   const renderer = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.toneMapping = T.NeutralToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 1.0;
   host.prepend(renderer.domElement);
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(30, 1, 10, 4000);
   const pm = new T.PMREMGenerator(renderer);
   scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.42;
-  const key = new T.DirectionalLight("#fff4ea", 1.9), cool = new T.DirectionalLight("#5fc8ff", 1.5), warm = new T.DirectionalLight("#ff6fb5", 1.1);
+  scene.environmentIntensity = 0.32;
+  const key = new T.DirectionalLight("#fff3e6", 2.1), cool = new T.DirectionalLight("#dfe8ff", 0.75), warm = new T.DirectionalLight("#ffe4d4", 0.9);
   key.position.set(-120, 220, 140); cool.position.set(220, 40, -200); warm.position.set(-200, -60, -160);
   camera.add(key, cool, warm); scene.add(camera);
   const glow = glowTexture();
@@ -230,7 +258,7 @@ export async function createLandingScene(host, tagsHost, labels) {
   const cortex = unpack("cortex");
   cortex.deleteAttribute("color");
   weld(cortex);
-  smooth(cortex, 7);
+  foldShade(cortex, smooth(cortex, 7));
   const bins = new Map();
   for (const [id, start, count] of man.cortex.groups) {
     const r = right(id), info = regions[r];
@@ -248,9 +276,9 @@ export async function createLandingScene(host, tagsHost, labels) {
     for (let i = 0; i < ix.length; i++) box.expandByPoint(v.set(a[ix[i] * 3], a[ix[i] * 3 + 1], a[ix[i] * 3 + 2]));
     return box.getCenter(new T.Vector3());
   }
-  function addPart(g, kind, side, color, id = 0) {
-    const mesh = new T.Mesh(g, glossy(color));
-    parts.push({ mesh, kind, side, id, c: centreOf(g), stage: stageOf[kind] ?? -1 });
+  function addPart(g, kind, side, color, id = 0, tissue = false) {
+    const mesh = new T.Mesh(g, glossy(tissue ? TISSUE : color, tissue ? { vertexColors: true } : {}));
+    parts.push({ mesh, kind, side, id, c: centreOf(g), stage: stageOf[kind] ?? -1, atlas: new T.Color(color), tissue });
     inner.add(mesh);
     return mesh;
   }
@@ -258,15 +286,16 @@ export async function createLandingScene(host, tagsHost, labels) {
     const g = new T.BufferGeometry();
     g.setAttribute("position", cortex.attributes.position);
     g.setAttribute("normal", cortex.attributes.normal);
+    g.setAttribute("color", cortex.attributes.color);
     g.setIndex(new T.BufferAttribute(Uint32Array.from(idx), 1));
-    addPart(g, kind, side, kind === "stem" || kind === "limbic" ? tone[kind] : stages[stageOf[kind]][1]);
+    addPart(g, kind, side, kind === "stem" || kind === "limbic" ? tone[kind] : stages[stageOf[kind]][1], 0, true);
   }
   for (const name of Object.keys(man)) {
     if (["cortex", "white", "head"].includes(name)) continue;
     const g = unpack(name);
     if (g.attributes.color) g.deleteAttribute("color");
     weld(g); smooth(g, 3);
-    if (name === "lateral" || name === "third" || name === "fourth") { addPart(g, "csf", "M", tone.csf).material.userData.glow.value = 0.22; continue; }
+    if (name === "lateral" || name === "third" || name === "fourth") { addPart(g, "csf", "M", tone.csf); continue; }
     if (name === "103") { addPart(g, "cc", "M", tone.cc, 103); continue; }
     if (name === "chiasm") { addPart(g, "chiasm", "M", tone.chiasm, 17); continue; }
     const id = +name, r = right(id), kind = regions[r][1];
@@ -309,7 +338,7 @@ export async function createLandingScene(host, tagsHost, labels) {
   const pulses = [];
   const pool = Array.from({ length: 34 }, () => {
     const s = Array.from({ length: 4 }, (_, k) => {
-      const sp = new T.Sprite(new T.SpriteMaterial({ map: glow, color: "#a8fff0", blending: T.AdditiveBlending, depthWrite: false, transparent: true }));
+      const sp = new T.Sprite(new T.SpriteMaterial({ map: glow, color: "#e4ffc8", blending: T.AdditiveBlending, depthWrite: false, transparent: true }));
       sp.scale.setScalar(13 - k * 2.4); sp.visible = false; net.group.add(sp);
       return sp;
     });
@@ -328,19 +357,6 @@ export async function createLandingScene(host, tagsHost, labels) {
       pulses.push(p);
     }
   }
-
-  /* ---------- Dust ---------- */
-  const dustGeo = new T.BufferGeometry(), dn = 1100, dp = new Float32Array(dn * 3), dc = new Float32Array(dn * 3), rd = rng(3);
-  const dcol = ["#68efc3", "#bc9dff", "#4d8dff", "#ff7ac8"].map((c) => new T.Color(c));
-  for (let i = 0; i < dn; i++) {
-    const r = 260 + rd() * 700, th = rd() * Math.PI * 2, ph = Math.acos(2 * rd() - 1);
-    dp.set([r * Math.sin(ph) * Math.cos(th), r * Math.cos(ph) * 0.7, r * Math.sin(ph) * Math.sin(th)], i * 3);
-    const c = dcol[i % 4]; dc.set([c.r, c.g, c.b], i * 3);
-  }
-  dustGeo.setAttribute("position", new T.BufferAttribute(dp, 3));
-  dustGeo.setAttribute("color", new T.BufferAttribute(dc, 3));
-  const dust = new T.Points(dustGeo, new T.PointsMaterial({ size: 3.2, map: glow, vertexColors: true, transparent: true, opacity: 0.55, depthWrite: false, blending: T.AdditiveBlending, sizeAttenuation: true }));
-  scene.add(dust);
 
   /* ---------- Story state ---------- */
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -384,7 +400,8 @@ export async function createLandingScene(host, tagsHost, labels) {
       const sx = p.side === "L" ? -1 : p.side === "R" ? 1 : 0;
       p.mesh.position.copy(p.dir).multiplyScalar(p.dist * k);
       p.mesh.position.x += sx * 9 * split;
-      p.mesh.material.userData.glow.value = (p.kind === "csf" ? 0.22 : 0) + 0.08 * k;
+      if (p.tissue) p.mesh.material.color.copy(TISSUE).lerp(p.atlas, Math.min(1, k * 1.5));
+      p.mesh.material.userData.glow.value = 0;
       setOpacity(p.mesh.material, brainVis);
       p.mesh.visible = brainVis > 0.01;
     }
@@ -414,11 +431,11 @@ export async function createLandingScene(host, tagsHost, labels) {
       for (const n of net.neurons) {
         n.flash = Math.max(0, n.flash - dt * 1.6);
         const M = n.soma.material;
-        M.emissive.set(n.hue ? "#3d9bff" : "#47f0c4").multiplyScalar(n.flash * 1.4);
+        M.emissive.set("#b8f59a").multiplyScalar(0.12 + n.flash * 1.3);
         M.userData.glow.value = 0.05 + n.flash * 0.3;
         setOpacity(M, netVis);
-        n.halo.material.opacity = (0.22 + n.flash * 0.75) * netVis;
-        n.halo.material.color.set(n.flash > 0.05 ? (n.hue ? "#5fb4ff" : "#7dffd9") : "#b98cff");
+        n.halo.material.opacity = (0.14 + n.flash * 0.6) * netVis;
+        n.halo.material.color.set(n.flash > 0.05 ? "#d6ff9e" : "#7fd06a");
         n.halo.scale.setScalar(28 + n.flash * 22);
       }
       opto.flash = Math.max(0, (opto.flash || 0) - dt * 1.2);
@@ -439,8 +456,8 @@ export async function createLandingScene(host, tagsHost, labels) {
     const shift = wide ? (-0.21 + 0.13 * netVis) * W : 0, lift = wide ? 0 : 0.17 * H;
     camera.setViewOffset(W, H, shift, lift, W, H);
     camera.updateProjectionMatrix();
-    dust.rotation.y = clock * 0.01;
-    dust.material.opacity = 0.5;
+    // Later sections sit over the brain: let it recede.
+    renderer.domElement.style.opacity = String(1 - 0.72 * ramp(s, 4.8, 5.4));
 
     // Tags follow their parts while the brain is open.
     const P = new T.Vector3();

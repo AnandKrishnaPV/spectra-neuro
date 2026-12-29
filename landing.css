@@ -135,8 +135,11 @@
 }
 
 /* Type */
+.hmHero .hmCard {
+  max-width: 680px;
+}
 #home h1 {
-  font-size: clamp(46px, 5.8vw, 88px);
+  font-size: clamp(44px, 5.2vw, 78px);
   line-height: 1;
   letter-spacing: -0.045em;
   font-weight: 650;
@@ -532,6 +535,9 @@
     border-radius: 10px;
     background: #0f1012f2;
     border: 1px solid var(--ln);
+  }
+  .hmHero {
+    padding-top: calc(var(--hh, 100vh) * 0.56);
   }
   .hmHero .hmCard {
     background: none;
