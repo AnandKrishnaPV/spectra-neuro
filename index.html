@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'"
+    />
+    <title>Spectra Neuro · 3D brain, MRI and tumour AI for medical training</title>
+    <style>
+      /*STYLE*/
+    </style>
+  </head>
+  <body>
+    <header>
+      <div id="brand">
+        <svg
+          width="34"
+          height="34"
+          viewBox="0 0 34 34"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        >
+          <g transform="rotate(-33 17 17)">
+            <ellipse cx="10" cy="17" rx="6.5" ry="11" />
+            <ellipse cx="14.7" cy="17" rx="6.5" ry="14.7" />
+            <ellipse cx="19.3" cy="17" rx="6.5" ry="14.7" />
+            <ellipse cx="24" cy="17" rx="6.5" ry="11" />
+          </g></svg
+        >Spectra Neuro
+      </div>
+      <nav id="nav" aria-label="Main"></nav>
+      <div class="actions">
+        <button id="methods" aria-label="Methods and sources"></button>
+        <button
+          id="openMRI"
+          class="primary"
+          title="Open de-identified T1 MRI slices · JPEG or PNG"
+        ></button>
+        <div class="menuRoot">
+          <button class="outline" id="export" aria-expanded="false"></button>
+          <div id="exports" hidden></div>
+        </div>
+      </div>
+    </header>
+    <section id="home" hidden aria-label="Home"></section>
+    <main id="workspace" hidden>
+      <aside id="library">
+        <div class="sectionTitle">
+          <h2>Slice library</h2>
+          <span id="counter" class="count"></span
+          ><button
+            class="icon mobile"
+            id="closeLibrary"
+            aria-label="Close library"
+          ></button>
+        </div>
+        <div class="importBox">
+          <button class="outline" id="import"></button
+          ><input
+            type="file"
+            accept="image/jpeg,image/png,.jpg,.jpeg,.png"
+            multiple
+            hidden
+            id="files"
+          />
+        </div>
+        <div id="libraryList"></div>
+        <div class="localNote" id="privacy"></div>
+      </aside>
+      <div id="shade" hidden></div>
+      <section id="viewer" aria-label="MRI viewer">
+        <div class="viewerTools">
+          <button
+            class="icon mobile"
+            id="openLibrary"
+            aria-label="Slice library"
+          ></button>
+          <div id="modes"></div>
+          <button
+            id="expand"
+            class="icon"
+            title="Expand viewer (F)"
+            aria-label="Expand viewer"
+          ></button>
+        </div>
+        <div id="stage">
+          <div id="readout"></div>
+          <div id="viewport">
+            <canvas
+              id="scan"
+              width="1024"
+              height="1024"
+              aria-label="Selected MRI slice"
+            ></canvas>
+          </div>
+          <div id="resolution" class="mono"></div>
+          <div id="legend"></div>
+          <div id="loading" hidden role="status">
+            Computing graph and model scores…
+          </div>
+        </div>
+        <div class="toolbar">
+          <div id="stepper"></div>
+          <div id="viewControls"></div>
+          <div id="adjust" hidden></div>
+        </div>
+      </section>
+      <aside id="inspector">
+        <div id="inspectTabs"></div>
+        <div id="details"></div>
+      </aside>
+    </main>
+    <section id="page" hidden></section>
+    <section id="brainPage" hidden></section>
+    <footer><span id="notice"></span><span id="runmode"></span></footer>
+    <dialog id="dialog" aria-labelledby="dialogTitle">
+      <div class="dialogHead">
+        <h2 id="dialogTitle"></h2>
+        <button class="icon" id="dismiss" aria-label="Close"></button>
+      </div>
+      <div id="dialogBody"></div>
+    </dialog>
+    <input hidden type="file" id="maskInput" accept="image/png,.png" />
+    <div id="dropGuide" hidden>
+      <div>
+        <strong>Drop MRI slices here</strong>De-identified JPEG or PNG ·
+        Processed locally
+      </div>
+    </div>
+    <div id="toast" role="status" hidden></div>
+    <noscript>Enable JavaScript to run this local research tool.</noscript>
+    /*ASSETS*/
+    <script>
+      /*APP*/
+    </script>
+  </body>
+</html>

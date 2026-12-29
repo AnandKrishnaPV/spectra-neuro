@@ -1,0 +1,27 @@
+{
+  "name": "qtg-lab",
+  "version": "1.0.0",
+  "description": "Local MRI research tools and a compact QTG model",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node test.cjs",
+    "figure": "cd .. && node src/figure.cjs"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "d3-contour": "^4.0.3",
+    "esbuild": "^0.28.2",
+    "js-sha256": "^1.1.0",
+    "lucide": "^1.92.0",
+    "ml-matrix": "^6.15.1",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  },
+  "private": true
+}
