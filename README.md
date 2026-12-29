@@ -43,7 +43,7 @@ Every scan you read can be saved as research-ready data:
 - Per-scan tumour type, outline and features are the building blocks of **precision neuro-oncology**: matching care to the individual patient.
 - For now Spectra Neuro is for **research and education only, not for diagnosis.** We train the people and produce the data that precision medicine needs.
 
-## Why use it, and why pay
+## Why use it
 
 - **Learn by doing**: find the lesion, outline it and commit to a diagnosis before you see the answer.
 - **Feedback in seconds**, scored against the expert outline.
@@ -51,7 +51,14 @@ Every scan you read can be saved as research-ready data:
 - **Any laptop, nothing to install**, and it works offline once loaded.
 - **Backed by peer-reviewed research** and two patent filings by the founder.
 
-### What each plan gives you
+## Why they will pay
+
+- **Students** pay to pass exams and get placed faster: a full case library, timed exam-style tests, a progress report that shows their weak brain regions, and a certificate for their CV.
+- **Medical colleges** pay because every student practises on real MRI cases and is scored automatically. Faculty see the whole class on one dashboard, add their own cases and save hours of manual grading.
+- **Research labs** pay for clean, traceable data: batch analysis of whole datasets, an audit that finds duplicate images leaking between training and test sets (our paper found this in public datasets), and model validation on their own scans. That saves weeks of manual checking before a paper or a product.
+- **Training and CME programmes** pay for hands-on MRI-reading workshops built on the same tools.
+
+### What each plan adds
 
 | Feature | Free | Student Pro | College | Research lab |
 |---|:-:|:-:|:-:|:-:|
@@ -70,10 +77,7 @@ Every scan you read can be saved as research-ready data:
 | Batch analysis of whole MRI datasets | — | — | — | ✓ |
 | Dataset audit for duplicate train/test leakage | — | — | — | ✓ |
 | Model training and validation on your data | — | — | — | ✓ |
-| **Price** | **₹0** | **₹3,999 a year** | **₹999 per student a year** | **Per project** |
 | **Available** | **Live now** | Coming soon | Coming soon | Coming soon |
-
-Prices are proposed and in Indian rupees.
 
 ## Team
 

@@ -115,32 +115,29 @@ export function createLanding({ $, go }) {
 
     <section class="hmStep hmWide">
       <div class="hmCard hmCardWide">
-        <p class="hmKicker hmReveal">Pricing</p>
-        <h2 class="hmReveal">Free to start. Pay only if you need more.</h2>
+        <p class="hmKicker hmReveal">Plans</p>
+        <h2 class="hmReveal">Free to start. More when you need it.</h2>
         <div class="hmPlans">
           <div class="hmPlan hmReveal">
             <div class="hmPlanHead">${ic("laptop", 26)}<h3>Free</h3></div>
-            <p class="hmPrice">₹0</p>
-            <p>Everything on this site today.</p>
+            <p>Everything on this site today, for anyone.</p>
             <ul>${["3D Brain lab and all 4 test levels", "12 simulated patient scans", "Scan reader on your own slices", "24 practice cases with scoring"].map((t) => `<li>${ic("check", 18)}${t}</li>`).join("")}</ul>
             ${btn(1, "Start free", "primary")}
           </div>
           <div class="hmPlan hmReveal">
-            <div class="hmPlanHead">${ic("rupee", 26)}<h3>Student Pro</h3><span class="hmSoon">Coming soon</span></div>
-            <p class="hmPrice">₹3,999<small> a year</small></p>
-            <p>For exam preparation.</p>
+            <div class="hmPlanHead">${ic("target", 26)}<h3>Student Pro</h3><span class="hmSoon">Coming soon</span></div>
+            <p>For students preparing for exams and placements.</p>
             <ul>${["Full case library, added every month", "Timed, exam-style scan tests", "Progress report by brain region", "Certificate of completion"].map((t) => `<li>${ic("soon", 18)}${t}</li>`).join("")}</ul>
-            <button class="hmBtn secondary" disabled>Payments open soon</button>
+            <button class="hmBtn secondary" disabled>Opening soon</button>
           </div>
           <div class="hmPlan hmReveal">
             <div class="hmPlanHead">${ic("college", 26)}<h3>College</h3><span class="hmSoon">Coming soon</span></div>
-            <p class="hmPrice">₹999<small> per student a year</small></p>
             <p>For medical colleges and teaching hospitals.</p>
             <ul>${["Class dashboard for faculty", "Your own cases and question sets", "Results export for your LMS", "On-campus offline install"].map((t) => `<li>${ic("soon", 18)}${t}</li>`).join("")}</ul>
-            <button class="hmBtn secondary" disabled>Payments open soon</button>
+            <button class="hmBtn secondary" disabled>Opening soon</button>
           </div>
         </div>
-        <p class="hmSrc hmReveal">${ic("check", 14)} available now &nbsp; ${ic("soon", 14)} on the way. Prices in Indian rupees.</p>
+        <p class="hmSrc hmReveal">${ic("check", 14)} available now &nbsp; ${ic("soon", 14)} on the way.</p>
       </div>
     </section>
 
