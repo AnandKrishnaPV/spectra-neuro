@@ -99,10 +99,10 @@ const mint = "#68efc3",
 const cases = [...examples],
   HOME = 9,
   navItems = [[HOME, "Home"], [0, "Scan reader"], [1, "Brain lab"], [2, "Practice"]],
-  modes = ["MRI", "Segmentation", "ROI graph"],
+  modes = ["MRI", "Segmentation", "ROI graph", "Fiedler"],
   tabs = ["Analysis", "Topology", "Circuit"];
 const tabIcons = [House, Scan, Brain, GraduationCap],
-  modeIcons = [Photo, Layers, Waypoints];
+  modeIcons = [Photo, Layers, Waypoints, Blend];
 let current = 0,
   route = HOME,
   mode = 1,
@@ -631,10 +631,10 @@ function inspector() {
     el.innerHTML = `<section>${head("Laplacian spectrum")}<p class="hint">144 regions on a 12 × 12 grid. Each point represents an eigenvalue in ascending order.</p>
     <svg viewBox="0 0 264 100" class="chart" role="img" aria-label="Sorted Laplacian eigenvalues"><path stroke="#34383d" d="M0 6H260 M0 50H260 M0 94H260" stroke-dasharray="3 4"/><polygon fill="#68efc316" points="0,94 ${points} 260,94"/><polyline points="${points}" stroke="${mint}" stroke-width="2" fill="none"/></svg>
     <div class="axis"><span>λ₁ · 0</span><span>λ₁₄₄ · ${fmt(v[143], 4)}</span></div>
-    <button id="graph" class="outline">${label(Waypoints, "Show ROI graph")}</button></section>
-    <section>${head("Graph descriptors")}<p class="hint">The second eigenvalue measures algebraic connectivity.</p>
+    <button id="graph" class="outline">${label(Waypoints, mode === 2 ? "Show Fiedler vector" : "Show ROI graph")}</button></section>
+    <section>${head("Graph descriptors")}<p class="hint">The second eigenvalue measures algebraic connectivity. The Fiedler view maps its eigenvector by region.</p>
     ${[0, 14, 16, 19, 17, 15, 18, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map((i) => kv(i === 0 ? "Connectivity λ₂" : descriptors[i], fmt(g[i], 5))).join("")}</section>`;
-    $("graph").onclick = () => setMode(2);
+    $("graph").onclick = () => setMode(mode === 2 ? 3 : 2);
   } else {
     el.innerHTML = `<section>${head("Statevector")}<p class="hint">Six simulated qubits encode the graph. Two layers of ring CNOTs and learned rotations yield 64 basis probabilities.</p>
     <div class="states">${state.map((x, i) => `<i title="|${i.toString(2).padStart(6, "0")}⟩   ${fmt(x * 100, 2)}%" style="height:${Math.max(1, (100 * x) / Math.max(...state))}%"></i>`).join("")}</div>

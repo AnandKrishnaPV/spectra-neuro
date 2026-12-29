@@ -333,7 +333,7 @@ export function createPractice(h) {
     const next = phase === "review" ? suggestion() : null;
     page.innerHTML = `<article class="practice"><div class="eyebrow">Practice · Attempt first, then compare</div>
       <div class="pageHead"><h1>Practice lab</h1><div class="row gap">${phase === "attempt" ? `<button class="outline" id="pSkip">${label(I.Shuffle, "Skip case")}</button>` : ""}<button class="outline" id="pReset">${label(I.Trash2, "Clear history")}</button></div></div>
-      <p class="intro">Choose a label and outline the tumour before you see any answer. QTG Scan then compares your outline with the expert annotation, shows what you missed and what you over-marked, and suggests your next case. The AI's answer appears only after you submit, as a second opinion, not the right answer.</p>
+      <p class="intro">Choose a label and outline the tumour before you see any answer. Spectra Neuro then compares your outline with the expert annotation, shows what you missed and what you over-marked, and suggests your next case. The AI's answer appears only after you submit, as a second opinion, not the right answer.</p>
       <div class="practiceGrid">
         <div class="pStage">
           <div class="pHead mono">Case ${index + 1} / ${pack.length} · ${planes[c.plane]} T1</div>
