@@ -22,7 +22,7 @@ export function createLanding({ $, go }) {
   <div class="hmStory">
     <section class="hmStep hmHero">
       <div class="hmCard">
-        <p class="hmKicker hmReveal">Spectra Neuro · by Quortup Quantum AI</p>
+        <p class="hmKicker hmReveal">Spectra Neuro</p>
         <h1 class="hmReveal">See the brain.<br>Read the scan.<br>Act fast.</h1>
         <p class="hmLead hmReveal">A real 3D brain, real MRI cases and a tumour-reading model, together in one browser tab. Built to train medical students and researchers to read the brain faster.</p>
         <div class="hmCtas hmReveal">${btn(1, "Explore the 3D brain", "primary")}${btn(0, "Read a scan")}${btn(2, "Practice")}</div>

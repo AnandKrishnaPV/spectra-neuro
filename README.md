@@ -1,7 +1,6 @@
 # Spectra Neuro
 
 **Train people to read the brain fast, with real anatomy, real MRI cases and measurable data.**
-A startup by Quortup Quantum AI.
 
 **Live:** https://qtg-scan.vercel.app · **Research:** [Letters in Biomathematics, 2026](https://lettersinbiomath.org/manuscript/index.php/lib/article/view/1423/1093)
 
@@ -82,6 +81,8 @@ Every scan you read can be saved as research-ready data:
 ## Team
 
 - **Anand Krishna P V**, founder, Quortup Quantum AI: author of the QTG paper; patent filings in health AI (interpretable colon histopathology classification) and quantum NLP; India Book of Records achiever (2026); member and entrepreneur at SSIIE TBI, Tirupati; AI research and engineering intern, DST AI Centre.
+- **Kesava Pulapaigari**, team member: x402 Global Hackathon, Top 5 with MedMatch AI, a fully automated healthcare procurement system.
+- **Pavan Sai Pokkalla**, team member: x402 Global Hackathon, Top 5 with MedMatch AI, a fully automated healthcare procurement system.
 
 ## Research
 
