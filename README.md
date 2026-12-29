@@ -78,7 +78,7 @@ Every scan you read can be saved as research-ready data:
 | Model training and validation on your data | — | — | — | ✓ |
 | **Available** | **Live now** | Coming soon | Coming soon | Coming soon |
 
-## Team
+## Team Q Blasters
 
 - **Anand Krishna P V**, founder, Quortup Quantum AI: author of the QTG paper; patent filings in health AI (interpretable colon histopathology classification) and quantum NLP; India Book of Records achiever (2026); member and entrepreneur at SSIIE TBI, Tirupati; AI research and engineering intern, DST AI Centre.
 - **Kesava Pulapaigari**, team member: x402 Global Hackathon, Top 5 with MedMatch AI, a fully automated healthcare procurement system.
