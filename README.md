@@ -51,12 +51,27 @@ Every scan you read can be saved as research-ready data:
 - **Any laptop, nothing to install**, and it works offline once loaded.
 - **Backed by peer-reviewed research** and two patent filings by the founder.
 
-| Plan | Price | For |
-|---|---|---|
-| **Free** | ₹0 | Everything live today: Brain lab, Scan reader, 24 practice cases |
-| **Student Pro** (coming soon) | ₹499 a month or ₹3,999 a year | Full case library, timed exam-style tests, progress by brain region, certificate |
-| **College** (coming soon) | ₹999 per student a year | Faculty dashboard, your own cases, LMS export, on-campus offline install |
-| **Research lab** (coming soon) | On request | Batch analysis, bulk data export, custom datasets and model audits |
+### What each plan gives you
+
+| Feature | Free | Student Pro | College | Research lab |
+|---|:-:|:-:|:-:|:-:|
+| 3D Brain lab: 102 regions, 12 patients, 4 test levels | ✓ | ✓ | ✓ | ✓ |
+| Scan reader: tumour type and outline on your own slices | ✓ | ✓ | ✓ | ✓ |
+| 24 practice cases, scored against the expert outline | ✓ | ✓ | ✓ | ✓ |
+| Per-scan data export: mask, analysis JSON, feature CSV | ✓ | ✓ | ✓ | ✓ |
+| Full case library, new cases added regularly | — | ✓ | ✓ | ✓ |
+| Timed, exam-style scan tests | — | ✓ | ✓ | — |
+| Progress report by brain region and tumour type | — | ✓ | ✓ | — |
+| Certificate of completion | — | ✓ | ✓ | — |
+| Faculty dashboard for whole classes | — | — | ✓ | — |
+| Your own cases and question sets | — | — | ✓ | ✓ |
+| Results export to your LMS | — | — | ✓ | — |
+| On-campus offline install | — | — | ✓ | ✓ |
+| Batch analysis of whole MRI datasets | — | — | — | ✓ |
+| Dataset audit for duplicate train/test leakage | — | — | — | ✓ |
+| Model training and validation on your data | — | — | — | ✓ |
+| **Price** | **₹0** | **₹3,999 a year** | **₹999 per student a year** | **Per project** |
+| **Available** | **Live now** | Coming soon | Coming soon | Coming soon |
 
 Prices are proposed and in Indian rupees.
 

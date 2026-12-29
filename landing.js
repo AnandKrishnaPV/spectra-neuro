@@ -127,8 +127,8 @@ export function createLanding({ $, go }) {
           </div>
           <div class="hmPlan hmReveal">
             <div class="hmPlanHead">${ic("rupee", 26)}<h3>Student Pro</h3><span class="hmSoon">Coming soon</span></div>
-            <p class="hmPrice">₹499<small> a month</small></p>
-            <p>or ₹3,999 a year. For exam preparation.</p>
+            <p class="hmPrice">₹3,999<small> a year</small></p>
+            <p>For exam preparation.</p>
             <ul>${["Full case library, added every month", "Timed, exam-style scan tests", "Progress report by brain region", "Certificate of completion"].map((t) => `<li>${ic("soon", 18)}${t}</li>`).join("")}</ul>
             <button class="hmBtn secondary" disabled>Payments open soon</button>
           </div>
