@@ -1,24 +1,74 @@
 # Spectra Neuro
 
-A 3D brain, MRI reading and tumour practice, together in one browser tab, for medical students and researchers. By Quortup Quantum AI.
+**Train people to read the brain fast, with real anatomy, real MRI cases and measurable data.**
+A startup by Quortup Quantum AI.
 
-**Live:** https://qtg-scan.vercel.app
+**Live:** https://qtg-scan.vercel.app · **Research:** [Letters in Biomathematics, 2026](https://lettersinbiomath.org/manuscript/index.php/lib/article/view/1423/1093)
+
+---
+
+## Why now: the 2026 Nobel Prize
+
+- On 5 October 2026 the **Nobel Prize in Physiology or Medicine** went to **Karl Deisseroth, Peter Hegemann and Georg Nagel** for optogenetics: switching single brain cells on and off with light. ([NobelPrize.org](https://www.nobelprize.org/prizes/medicine/2026/summary/))
+- Brain science has reached the level of single cells and precise control. Medicine is moving the same way: **precision medicine, one patient and one tumour at a time.**
+- Discovery is moving fast, but the people who read brain scans are trained slowly. **We train them to act fast.**
+
+## The impact
+
+- **1.9 million neurons** are lost every minute a stroke goes untreated. ([Saver, *Stroke*, 2006](https://doi.org/10.1161/01.STR.0000196957.55928.ab))
+- **3,21,731 new brain and nervous-system cancers** and **2,48,500 deaths** worldwide in 2022. ([GLOBOCAN 2022, IARC](https://gco.iarc.who.int/media/globocan/factsheets/cancers/31-brain-central-nervous-system-fact-sheet.pdf))
+- **About 1 radiologist per lakh people in India** (roughly 20,000 for 1.4 billion; estimates vary).
+- Reading a brain scan quickly and correctly takes years of practice on real cases. Spectra Neuro puts that practice, and the data behind it, on every student's and researcher's laptop.
 
 ## What it does
 
-- **Brain lab**: a 3D brain built from a real MRI template, with 102 atlas regions. Click any region to see what it does, which artery feeds it and what happens when it is damaged. Includes 12 simulated patient scans and tests at 4 levels.
-- **Scan reader**: open a brain MRI slice. The QTG (Quantum-Topological Graph) model sorts it as glioma, meningioma, pituitary tumour or no tumour, and outlines the tumour.
-- **Practice**: outline the tumour yourself on 24 real MRI cases, then compare with the expert outline and get a score.
+- **Brain lab**: a 3D brain built from MRI scans of 152 adults, split into 102 atlas regions. Click any region to see its function, its blood supply and what happens when it is damaged. Includes 12 simulated patients and tests at 4 levels.
+- **Scan reader**: open a brain MRI slice. The QTG model sorts glioma, meningioma, pituitary tumour or no tumour, and outlines the tumour.
+- **Practice**: outline the tumour yourself on 24 real MRI cases, compare with the expert outline and get a score.
+- **Private by design**: everything runs on your device. Images are never uploaded.
 
-Everything runs on your device. Images you open are never uploaded.
+## For labs: data output, not just a picture
 
-For research and education only. Not for diagnosis.
+Every scan you read can be saved as research-ready data:
+
+- **Tumour mask** (PNG) and the annotated view.
+- **Full analysis file** (JSON): class scores, mask scores, overlap with the reference outline (Dice/IoU), graph Laplacian eigenvalues, Fiedler vector, quantum observables, gate angles and the SHA-256 of the source image, so results can be traced and reproduced.
+- **Feature table** (CSV) of the graph descriptors, ready for statistics or your own models.
+- **Session exports** (CSV) from the Brain lab and Practice, to track how students and annotators improve.
+- **Data quality first**: our paper audited **20,092 brain MRI slices** across three public datasets and found duplicate images leaking between training and test sets. Clean data is the base of trustworthy AI.
+
+## Precision medicine
+
+- The QTG model reads each MRI slice as a **graph of regions** and uses the spectrum of its graph Laplacian. That gives every scan its own measurable, explainable signature instead of a black-box guess.
+- Per-scan tumour type, outline and features are the building blocks of **precision neuro-oncology**: matching care to the individual patient.
+- For now Spectra Neuro is for **research and education only, not for diagnosis.** We train the people and produce the data that precision medicine needs.
+
+## Why use it, and why pay
+
+- **Learn by doing**: find the lesion, outline it and commit to a diagnosis before you see the answer.
+- **Feedback in seconds**, scored against the expert outline.
+- **Real anatomy**, not a cartoon, from a published MRI atlas.
+- **Any laptop, nothing to install**, and it works offline once loaded.
+- **Backed by peer-reviewed research** and two patent filings by the founder.
+
+| Plan | Price | For |
+|---|---|---|
+| **Free** | ₹0 | Everything live today: Brain lab, Scan reader, 24 practice cases |
+| **Student Pro** (coming soon) | ₹499 a month or ₹3,999 a year | Full case library, timed exam-style tests, progress by brain region, certificate |
+| **College** (coming soon) | ₹999 per student a year | Faculty dashboard, your own cases, LMS export, on-campus offline install |
+| **Research lab** (coming soon) | On request | Batch analysis, bulk data export, custom datasets and model audits |
+
+Prices are proposed and in Indian rupees.
+
+## Team
+
+- **Anand Krishna P V**, founder, Quortup Quantum AI: author of the QTG paper; patent filings in health AI (interpretable colon histopathology classification) and quantum NLP; India Book of Records achiever (2026); member and entrepreneur at SSIIE TBI, Tirupati; AI research and engineering intern, DST AI Centre.
 
 ## Research
 
 Siva Parvathi M. and Anand Krishna P V, "Spectral Graph Laplacian Topology and Quantum Statevector Gating for Multi-Cohort Brain Tumour Diagnosis and Segmentation", *Letters in Biomathematics*, 2026. [Read the paper](https://lettersinbiomath.org/manuscript/index.php/lib/article/view/1423/1093)
 
-The name comes from spectral graph theory. The QTG model reads each MRI slice as a graph of regions and uses the spectrum of its graph Laplacian.
+The name **Spectra Neuro** comes from spectral graph theory, the maths at the heart of the QTG model.
 
 ## Data
 
